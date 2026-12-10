@@ -1,3 +1,4 @@
+# !!DISCLAIMER: AI was used
 # dwm tools
 
 Two small programs for a dwm / terminal workflow:
