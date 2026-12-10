@@ -1,0 +1,232 @@
+.TH DWMFM 1 "December 2026" "dwmfm" "User Commands"
+.SH NAME
+dwmfm \- tiny terminal file manager for dwm
+.SH SYNOPSIS
+.B dwmfm
+.RI [ path ]
+.SH DESCRIPTION
+.B dwmfm
+is a small full-screen file manager for the terminal.  It is drawn on
+standard error and reads keys from the controlling terminal, so it sits
+comfortably in a tiled window such as
+.BR st (1)
+under
+.BR dwm (1).
+.PP
+When it quits, the directory it is currently in is printed on standard
+output, one line, so the invoking shell can follow it:
+.PP
+.RS 4
+.EX
+cd \-\- "$(dwmfm)"
+.EE
+.RE
+.PP
+If
+.I path
+is a directory, the browser starts there.  If
+.I path
+is a file, a text file is opened in
+.RB $VISUAL / $EDITOR
+(or
+.BR vi )
+and anything else is handed to
+.BR xdg-open (1);
+the program then exits.  Without an argument the current directory is
+browsed.
+.PP
+Entries are taken from the current directory.  Hidden files are left
+out unless toggled, the list can be filtered by a case-insensitive
+substring, and it can be sorted by name, size or modification time.
+.SH KEYS
+.TP
+.BR j ", " "down"
+Move down one entry.
+.TP
+.BR k ", " "up"
+Move up one entry.
+.TP
+.BR h ", " "left" ", " Backspace
+Go to the parent directory.
+.TP
+.BR l ", " "right" ", " Enter
+Open the entry: enter a directory, edit a text file, or pass any other
+file to
+.BR xdg-open (1).
+.TP
+.B v
+View the entry full screen (see
+.B VIEWING
+below).  On a directory this is the same as Enter.
+.TP
+.B .
+Show or hide dot files.
+.TP
+.B /
+Filter the listing by a case-insensitive substring.  An empty filter
+clears it.
+.TP
+.B s
+Cycle the sort order: name, size, modification time.
+.TP
+.BR g ", " Home
+Jump to the first entry.
+.TP
+.BR G ", " End
+Jump to the last entry.
+.TP
+.BR "PageUp" ", " "^U"
+Scroll one page up.
+.TP
+.BR "PageDown" ", " "^D"
+Scroll one page down.
+.TP
+.B D
+Delete the selected entry after a confirmation.  A non-empty directory
+needs a second confirmation and is then removed with
+.BR rm (1)
+.BR \-rf .
+.TP
+.B r
+Rename the selected entry.
+.TP
+.B m
+Create a directory.
+.TP
+.B n
+Create a new file and open it in the editor.
+.TP
+.B !
+Run a shell command and return when it finishes.
+.TP
+.BR q ", " "Ctrl-C"
+Quit and print the current directory on standard output.  An end of file
+on the terminal also quits.
+.PP
+While a prompt is open, the arrow keys and Home/End move the cursor,
+Backspace and Delete edit the text, and
+.B Esc
+cancels the prompt.
+.SH VIEWING
+.B v
+reuses programs that are already installed rather than rendering
+previews itself:
+.TP
+.B text
+.BR less (1)
+.RB ( \-R )
+or
+.BR more (1).
+.TP
+.B images
+.B "kitten icat"
+or
+.B "kitty +kitten icat"
+in
+.BR kitty (1)
+for real pixel output; otherwise the first available of
+.BR chafa (1),
+.BR viu (1),
+.BR timg (1),
+.BR img2txt (1)
+or
+.BR jp2a (1).
+.TP
+.B video
+.BR mpv (1)
+with the kitty graphics output in kitty, or
+.BR tct
+elsewhere; if mpv is missing,
+.BR mplayer (1)
+with
+.BR "caca" .
+.TP
+.B audio
+.BR mpv (1)
+or
+.BR mplayer (1).
+.TP
+.B PDF
+a built-in pager around
+.BR pdftoppm (1)
+(or
+.BR xdg-open (1)
+if that is missing).  Within it,
+.B j
+and
+.B k
+(or the arrow keys) change page,
+.B +
+and
+.B \-
+zoom, and
+.B q
+returns to the file manager.
+.PP
+Raster previews are shown on the primary screen; after they finish
+.B dwmfm
+waits for one key press before redrawing itself.
+.SH ENVIRONMENT
+.TP
+.B VISUAL
+Editor used for text files; takes precedence over
+.BR EDITOR .
+.TP
+.B EDITOR
+Editor used when
+.B VISUAL
+is unset.  If both are unset,
+.B vi
+is used.
+.TP
+.B TERM
+Checked to decide which terminal image and video viewers can be used.
+.TP
+.B KITTY_WINDOW_ID
+Set automatically inside kitty and enables kitty's graphics protocol.
+.TP
+.B HOME
+Used only to abbreviate the current directory as
+.I ~
+in the header.
+.TP
+.B PATH
+Searched for the helper programs listed under
+.BR VIEWING .
+.SH EXIT STATUS
+.TP
+.B 0
+Normal quit.  The final directory is written to standard output.
+.TP
+.B 1
+More than one argument was given, the path could not be inspected, or
+the initial directory could not be entered.
+.SH EXAMPLES
+.TP
+.B dwmfm
+Browse the current directory.
+.TP
+.B dwmfm ~/Pictures
+Browse a specific directory.
+.TP
+.B cd \-\- "$(dwmfm)"
+Browse, then leave the calling shell in the directory where you quit.
+.TP
+.B dwmfm notes.md
+Open a text file in your editor.
+.SH NOTES
+The program used to be called
+.BR dfm ,
+which collides with the unrelated
+.I /usr/games/dfm
+file manager.  The "dwm" in
+.B dwmfm
+refers to
+.BR dwm (1),
+the window manager it is designed for.
+There is no configuration file; all state lives in the running process.
+.SH SEE ALSO
+.BR lf (1),
+.BR vifm (1),
+.BR mc (1),
+.BR xdg-open (1)

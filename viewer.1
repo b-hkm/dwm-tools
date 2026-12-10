@@ -1,0 +1,86 @@
+.TH VIEWER 1 "December 2026" "viewer" "User Commands"
+.SH NAME
+viewer \- browse PNG and JPEG images in a directory
+.SH SYNOPSIS
+.B viewer
+.RI [ path ]
+.SH DESCRIPTION
+.B viewer
+opens an OpenGL window showing a PNG or JPEG image and lets you move
+through the other images in the same directory.
+.PP
+If
+.I path
+is omitted, the current directory is scanned.  If
+.I path
+is a directory, the first image in it (alphabetically) is shown and the
+rest of the directory becomes the playlist.  If
+.I path
+is a file, its directory is scanned and that file is shown first.
+Images are sorted case-insensitively by filename and navigation wraps
+around at both ends.
+.PP
+The file format is detected from the file contents, so a JPEG that is
+named
+.I .png
+(or the reverse) still opens.  The image is scaled to fit the window
+while preserving its aspect ratio.  The window title shows the current
+position in the playlist, the filename, and the image dimensions.
+.SH KEYS
+.TP
+.BR left ", " up ", " p ", " backspace ", " PageUp
+Previous image.
+.TP
+.BR right ", " down ", " n ", " space ", " PageDown
+Next image.
+.TP
+.BR Home ", " End
+First or last image in the playlist.
+.TP
+.BR "+" ", " "-" " or mouse wheel"
+Zoom in or out.
+.TP
+.BR 0
+Fit the whole image in the window (default zoom).
+.TP
+.BR 1
+Actual size: one image pixel per screen pixel.
+.TP
+.BR f ", " F11
+Toggle fullscreen.
+.TP
+.BR Esc ", " q
+Quit.
+.SH MOUSE
+Hold the left (or middle) mouse button and drag to pan the image.
+Panning only has an effect when the image is larger than the window; the
+image cannot be dragged completely out of view.
+.SH EXAMPLES
+.TP
+.B viewer
+Browse the images in the current directory.
+.TP
+.B viewer ~/Pictures/holiday
+Browse the images in
+.IR ~/Pictures/holiday .
+.TP
+.B viewer photo.jpg
+Open
+.I photo.jpg
+and allow browsing the rest of its directory.
+.SH EXIT STATUS
+.TP
+.B 0
+Normal exit.
+.TP
+.B 1
+No supported images were found, or the window could not be created.
+.SH ENVIRONMENT
+.TP
+.B DISPLAY
+The X display to open the window on.  A working OpenGL implementation
+(Mesa or a vendor driver) is required.
+.SH SEE ALSO
+.BR feh (1),
+.BR eog (1),
+.BR xdg-open (1)

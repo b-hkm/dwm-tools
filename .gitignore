@@ -1,0 +1,10 @@
+# Build output
+/dwmfm
+/viewer
+*.o
+
+# Local media that happens to live in this folder
+/*.png
+/*.jpg
+/*.jpeg
+/Screenshots/
