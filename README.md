@@ -102,3 +102,8 @@ opens.  The playlist is every PNG/JPEG in the directory, sorted by name.
 
 `dwmfm` used to be called `dfm`; that name collides with the unrelated
 `/usr/games/dfm`, hence the rename.
+
+## License
+
+Public domain, under the [Unlicense](LICENSE). Do whatever you want
+with it; no attribution required.

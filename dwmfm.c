@@ -34,7 +34,7 @@
  * viewer output is routed to the terminal instead of stdout, so
  * previews work even when dwmfm's stdout is captured by the wrapper.
  *
- * MIT license.
+ * Released into the public domain (Unlicense); see LICENSE.
  */
 
 #define _GNU_SOURCE
